@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
 // LIB
-import { requireSession, parseDateOnly, isDateOnly } from "@/lib/api-utils";
+import { requireSession } from "@/lib/api-utils";
+import { parseDateOnly, isDateOnly } from "@/lib/date";
 import { addManualEntry, deleteManualEntry } from "@/lib/services/nutrition.service";
 
 export async function POST(request: NextRequest) {
