@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-	"test": "vitest",
-	"test:run": "vitest run",
+    "test": "vitest",
+    "test:run": "vitest run",
     "postinstall": "prisma generate",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down",
@@ -31,7 +31,8 @@
     "react-dom": "^19.3.1",
     "recharts": "^3.11.1",
     "resend": "^6.39.0",
-    "tailwind-merge": "^3.7.1"
+    "tailwind-merge": "^3.7.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
