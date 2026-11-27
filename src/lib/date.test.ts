@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isDateOnly } from "@/lib/date";
+import { isDateOnly, parseDateOnly } from "@/lib/date";
 
 describe("isDateOnly", () => {
 	it.each([
@@ -23,5 +23,15 @@ describe("isDateOnly", () => {
 		{ date: "2026-11-00", reason: "day 0" },
 	])("returns false for $reason ($date)", ({ date }) => {
 		expect(isDateOnly(date)).toBe(false);
+	});
+});
+
+describe("parseDateOnly", () => {
+	it.each([
+		{ date: "2026-11-27", reason: "a regular day", expected: "2026-11-27T00:00:00.000Z" },
+		{ date: "2026-12-31", reason: "the last day of the year", expected: "2026-12-31T00:00:00.000Z" },
+		{ date: "2027-01-01", reason: "the first day of the year", expected: "2027-01-01T00:00:00.000Z" },
+	])("returns UTC midnight for $reason ($date)", ({ date, expected }) => {
+		expect(parseDateOnly(date).toISOString()).toBe(expected);
 	});
 });
