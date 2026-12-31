@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
 
 // LIB
 import { requireSession } from "@/lib/api-utils";
 import { addWeightEntry, getWeightEntries, deleteWeightEntry } from "@/lib/services/weight.service";
 import { createWeightEntrySchema } from "@/lib/validation/weight";
+import { parseBody } from "@/lib/parse-body";
 
 export async function GET(request: NextRequest) {
 	const { session, error } = await requireSession();
@@ -22,25 +22,10 @@ export async function POST(request: NextRequest) {
 	const { session, error } = await requireSession();
 	if (error) return error;
 
-	let body: unknown;
-	try {
-		body = await request.json();
-	} catch {
-		return NextResponse.json({ error: "Le corps de la requête n'est pas un JSON valide" }, { status: 400 });
-	}
+	const { data, error: bodyError } = await parseBody(request, createWeightEntrySchema);
+	if (bodyError) return bodyError;
 
-	const result = createWeightEntrySchema.safeParse(body);
-	if (!result.success) {
-		return NextResponse.json(
-			{
-				error: result.error.issues[0].message,
-				fieldErrors: z.flattenError(result.error).fieldErrors,
-			},
-			{ status: 400 }
-		);
-	}
-
-	const { weight, date, note } = result.data;
+	const { weight, date, note } = data;
 
 	try {
 		const newWeightEntry = await addWeightEntry(session.user.id, weight, date, note);
