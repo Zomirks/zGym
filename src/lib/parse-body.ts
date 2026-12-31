@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
+import { z } from "@/lib/zod";
 
 export async function parseBody<T extends z.ZodType>(
 	request: NextRequest,
