@@ -14,17 +14,18 @@ const Header = () => {
 	const handleSignOut = async () => {
 		setIsSigningOut(true);
 
-		await signOut({
-			fetchOptions: {
-				onSuccess: () => {
-					router.push("/login");
-					router.refresh();
+		try {
+			await signOut({
+				fetchOptions: {
+					onSuccess: () => {
+						router.push("/login");
+						router.refresh();
+					},
 				},
-				onError: () => {
-					setIsSigningOut(false);
-				},
-			},
-		});
+			});
+		} finally {
+			setIsSigningOut(false);
+		}
 	};
 
 	return (
