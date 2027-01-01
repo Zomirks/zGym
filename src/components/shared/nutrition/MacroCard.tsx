@@ -7,8 +7,7 @@ interface MacroCardProps {
 }
 
 export default async function MacroCard({ label, value, unit, colorBg, colorAccent }: MacroCardProps) {
-	const int = Math.floor(value);
-	const dec = value.toFixed(1).split(".")[1];
+	const [int, dec] = value.toFixed(1).split(".");
 	return (
 		<div className={`flex flex-col gap-1 rounded-md py-3 ${colorBg}`}>
 			<div className="border-b pb-2">
