@@ -219,6 +219,7 @@ export default function ManualEntriesForm() {
 								value={value}
 								onChange={setter}
 								addon="g"
+                                step={0.1}
 								placeholder="0"
 								required
 							/>
