@@ -10,3 +10,11 @@ export function parseDateOnly(date: string) {
 	const [year, month, day] = date.split("-").map(Number);
 	return new Date(Date.UTC(year, month - 1, day));
 }
+
+export function getToday(timeZone: string, now: Date = new Date()): string {
+	return now
+		.toTemporalInstant()
+		.toZonedDateTimeISO(timeZone)
+		.toPlainDate()
+		.toString();
+}

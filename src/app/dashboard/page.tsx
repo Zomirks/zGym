@@ -21,6 +21,7 @@ import WeightLastEntries from "@/components/shared/weight/WeightLastEntries";
 
 // LIB
 import { getWeightEntries, getWeightEntryDates } from "@/lib/services/weight.service";
+import { getToday, parseDateOnly } from "@/lib/date";
 
 // TYPES
 import { WeightDataPoint } from "@/types/weight";
@@ -34,8 +35,7 @@ const Dashboard = async () => {
 		redirect("/login");
 	}
 
-	const now = new Date();
-	const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+	const today = parseDateOnly(getToday("Europe/Paris"));
 
 	const entries = await getWeightEntries(session.user.id, 7);
 	const entryDates = await getWeightEntryDates(session.user.id);
