@@ -1,6 +1,8 @@
 import prisma from "@/lib/prisma"
 
-import { CreateManualEntryInput, SyncedNutritionData } from "@/types/nutrition";
+import { SyncedNutritionData } from "@/types/nutrition";
+import { CreateManualEntryInput } from "@/lib/validation/nutrition";
+import { parseDateOnly } from "@/lib/date";
 
 export async function getOrCreateNutritionDay(userId: string, date: Date) {
 	const nutritionDay = await prisma.nutritionDay.upsert({
@@ -13,7 +15,10 @@ export async function getOrCreateNutritionDay(userId: string, date: Date) {
 }
 
 export async function addManualEntry(userId: string, input: CreateManualEntryInput) {
-	const nutritionDay = await getOrCreateNutritionDay(userId, input.date)
+	const nutritionDay = await getOrCreateNutritionDay(
+    userId,
+    parseDateOnly(input.date),
+  );
 	const nutritionManualEntry = await prisma.nutritionManualEntry.create({
 		data: { 
 			nutritionDayId: nutritionDay.id,

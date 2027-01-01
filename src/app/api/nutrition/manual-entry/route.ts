@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 
 // LIB
 import { requireSession } from "@/lib/api-utils";
-import { parseDateOnly } from "@/lib/date";
 import { addManualEntry, deleteManualEntry } from "@/lib/services/nutrition.service";
 import { createManualEntrySchema } from "@/lib/validation/nutrition";
 import { parseBody } from "@/lib/parse-body";
@@ -14,14 +13,8 @@ export async function POST(request: NextRequest) {
 	const { data, error: bodyError } = await parseBody(request, createManualEntrySchema);
 	if (bodyError) return bodyError;
 
-	const { calories, carbohydrates, description, fats, proteins, date } = data;
-
-	const parsedDate = parseDateOnly(date);
-
 	try {
-		const newNutrionManualEntry = await addManualEntry(session.user.id, {
-			calories, carbohydrates, description, fats, proteins, date: parsedDate
-		});
+		const newNutrionManualEntry = await addManualEntry(session.user.id, data);
 
 		return NextResponse.json(newNutrionManualEntry, {status: 201});
 	} catch (error) {
