@@ -3,10 +3,12 @@ import { NextRequest, NextResponse } from "next/server";
 // LIB
 import { requireSession } from "@/lib/api-utils";
 import { addWeightEntry, getWeightEntries, deleteWeightEntry } from "@/lib/services/weight.service";
+import { createWeightEntrySchema } from "@/lib/validation/weight";
+import { parseBody } from "@/lib/parse-body";
 
 export async function GET(request: NextRequest) {
 	const { session, error } = await requireSession();
-	if (error) return error
+	if (error) return error;
 
 	const limitParam = request.nextUrl.searchParams.get("limit");
 	const limit = limitParam ? Number(limitParam) : undefined;
@@ -18,25 +20,28 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
 	const { session, error } = await requireSession();
-	if (error) return error
+	if (error) return error;
 
-	const body = await request.json();
-	if (typeof body.weight != 'number') {
-		return NextResponse.json({ error: "Le poids n'est pas renseigné correctement" }, { status: 400 });
-	}
+	const { data, error: bodyError } = await parseBody(request, createWeightEntrySchema);
+	if (bodyError) return bodyError;
+
+	const { weight, date, note } = data;
 
 	try {
-		const newWeightEntry = await addWeightEntry(session.user.id, body.weight, body.date, body.note);
-		return NextResponse.json(newWeightEntry, {status: 201});
+		const newWeightEntry = await addWeightEntry(session.user.id, weight, date, note);
+		return NextResponse.json(newWeightEntry, { status: 201 });
 	} catch (error) {
 		console.error("POST /api/weight:", error);
-		return NextResponse.json({ error: "Votre poids n'a pas pu être enregistré" }, { status: 500 });
+		return NextResponse.json(
+			{ error: "Votre poids n'a pas pu être enregistré" },
+			{ status: 500 }
+		);
 	}
 }
 
 export async function DELETE(request: NextRequest) {
 	const { session, error } = await requireSession();
-	if (error) return error
+	if (error) return error;
 
 	const entryId = request.nextUrl.searchParams.get("id");
 

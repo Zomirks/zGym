@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
 // LIB
-import { requireSession, parseDateOnly, isDateOnly } from "@/lib/api-utils";
+import { requireSession } from "@/lib/api-utils";
+import { parseDateOnly, isDateOnly } from "@/lib/date";
 import { getDaySummary, updateSyncedData } from "@/lib/services/nutrition.service";
 
 export async function GET(request: NextRequest) {
